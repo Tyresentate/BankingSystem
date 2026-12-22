@@ -19,6 +19,9 @@ public class Account {
     }
 
     public void withdraw(double amount) throws InsufficientFundsException {
+        if (amount <= 0) {
+            throw new IllegalArgumentException("Withdrawal must be positive.");
+        }
         if (amount > balance) {
             throw new InsufficientFundsException("Not enough funds.");
         }

@@ -22,6 +22,9 @@ public class Bank {
 
     public void transfer(String fromNo, String toNo, double amount)
             throws InsufficientFundsException {
+        if (amount <= 0) {
+            throw new IllegalArgumentException("Transfer amount must be positive.");
+        }
         Account from = findAccount(fromNo);
         Account to = findAccount(toNo);
         from.withdraw(amount);
